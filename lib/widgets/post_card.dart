@@ -3,26 +3,38 @@ import 'package:apostol_mobprog/constants.dart';
 import 'package:apostol_mobprog/widgets/custom_text.dart';
 import 'package:material_ui/material_ui.dart';
 
-class NewsfeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String? avatarAsset;
+  final String? avatarImage;
   final String postContent;
   final String date;
   final int? numOfLikes;
   final bool? hasImage;
-  const NewsfeedCard({
+  final String? postImageAsset;
+  const PostCard({
     super.key,
     required this.userName,
-    required this.avatarAsset,
+    this.avatarAsset,
+    this.avatarImage,
     required this.postContent,
     required this.date,
     this.numOfLikes,
     this.hasImage,
+    this.postImageAsset,
   });
 
   @override
   Widget build(BuildContext context) {
-    final avatar = avatarAsset;
+    final postImage = postImageAsset?.trim();
+    ImageProvider<Object>? avatarProvider;
+    final networkAvatar = avatarImage?.trim();
+    final assetAvatar = avatarAsset?.trim();
+    if (networkAvatar != null && networkAvatar.isNotEmpty) {
+      avatarProvider = NetworkImage(networkAvatar);
+    } else if (assetAvatar != null && assetAvatar.isNotEmpty) {
+      avatarProvider = AssetImage(assetAvatar);
+    }
     final screenUtilSp = ScreenUtil().setSp(10);
     final screenUtilWidth = ScreenUtil().setWidth(10);
     final screenUtilFontUserNameSize = ScreenUtil().setSp(15);
@@ -42,8 +54,8 @@ class NewsfeedCard extends StatelessWidget {
                 CircleAvatar(
                   radius: 18,
                   backgroundColor: fbPrimary,
-                  backgroundImage: avatar == null ? null : AssetImage(avatar),
-                  child: avatar == null
+                  backgroundImage: avatarProvider,
+                  child: avatarProvider == null
                       ? Text(
                           userName.isEmpty ? '?' : userName[0],
                           style: const TextStyle(color: fbLightPrimary),
@@ -62,7 +74,7 @@ class NewsfeedCard extends StatelessWidget {
                     ), // CustomText
                     Row(
                       mainAxisAlignment: MainAxisAlignment.start,
-crossAxisAlignment: CrossAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         CustomText(
                           text: date,
@@ -91,9 +103,10 @@ crossAxisAlignment: CrossAxisAlignment.center,
               color: fbSecondary,
             ), // CustomText
             SizedBox(height: ScreenUtil().setHeight(5)),
-            hasImage == true
-                ? const Image(image: AssetImage('assets/images/tony.jpg'))
-                : SizedBox.shrink(),
+            if (postImage != null && postImage.isNotEmpty)
+              Image(image: AssetImage(postImage))
+            else if (hasImage == true)
+              const Image(image: AssetImage('assets/images/tony.jpg')),
 
             Row(
               children: [
@@ -120,10 +133,7 @@ crossAxisAlignment: CrossAxisAlignment.center,
                 ), // TextButton.icon
                 TextButton.icon(
                   onPressed: () {},
-                  icon: Icon(
-                    Icons.mode_comment_outlined,
-                    color: fbSecondary,
-                  ),
+                  icon: Icon(Icons.mode_comment_outlined, color: fbSecondary),
                   label: CustomText(
                     text: 'Comment',
                     fontSize: ScreenUtil().setSp(12),
@@ -145,7 +155,9 @@ crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 CircleAvatar(
                   radius: 14,
-                  backgroundImage: const AssetImage('assets/icons/thor.jpg'),
+                  backgroundImage: const AssetImage(
+                    'assets/icons/profilepic.jpg',
+                  ),
                 ),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Expanded(
@@ -186,3 +198,5 @@ crossAxisAlignment: CrossAxisAlignment.center,
     ); // Card
   }
 }
+
+typedef NewsfeedCard = PostCard;

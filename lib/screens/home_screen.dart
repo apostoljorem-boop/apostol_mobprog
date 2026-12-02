@@ -2,6 +2,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:apostol_mobprog/constants.dart';
 import 'package:apostol_mobprog/screens/newsfeed_screen.dart';
 import 'package:apostol_mobprog/screens/notification_screen.dart';
+import 'package:apostol_mobprog/screens/profile_screen.dart';
 import 'package:apostol_mobprog/widgets/custom_text.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -27,7 +28,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ? 'epbi'
               : _selectedIndex == 1
               ? 'Notifications'
-              : 'Profile',
+              : profileName,
           fontSize: ScreenUtil().setSp(25),
           color: fbLightPrimary,
           fontFamily: 'Klavika',
@@ -39,7 +40,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const <Widget>[
           NewsfeedScreen(),
           NotificationScreen(),
-          SizedBox.shrink(),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {
