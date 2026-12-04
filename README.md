@@ -8,5 +8,5 @@ I managed posts and notifications by separating the interface into reusable widg
 
 For the enhancement, I focused on making these features clearer and easier to use. One challenge was keeping the layout consistent across different posts and notifications. I addressed this by reusing widgets and applying the same styling patterns. This reduced repeated code and made changes easier to manage.
 
-## Lab Activity 3A: Layout Widgets
+## Lab Activity 3A Discussion:
 I connected the newsfeed, notifications, and profile screens using a PageView and bottom navigation bar. The profile screen has tabs for posts, about, and photos. I reused the PostCard widget for profile posts and used CustomInfo for notifications. For images, the widgets can use asset or network images and show a fallback when no image is provided. The photos tab uses a GridView to display images.	
